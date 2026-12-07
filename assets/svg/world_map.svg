@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 320 180" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
+  <title id="title">緋櫻神社周邊地圖</title><desc id="desc">竹林小徑、緋櫻神社、清澈溪谷與硫煙火山洞。</desc>
+  <!-- earth and terraced paths -->
+  <rect width="320" height="180" fill="#78945b"/><rect x="8" y="8" width="304" height="164" fill="#819b61"/><rect x="12" y="12" width="296" height="156" fill="#91a766"/>
+  <path d="M0 75h38v10h28v12h22v10h35v12h32v-12h24v-12h25v-12h29v-8h34v34h-32v10h-22v12h-30v12h-38v-8h-28v-9H91v-12H66v-10H38V94H0z" fill="#c7ac70"/>
+  <path d="M0 83h40v10h30v11h26v12h36v11h31v-10h29v-12h25v-10h30v-9h33" fill="none" stroke="#ead39a" stroke-width="4"/>
+  <!-- left bamboo grove -->
+  <rect x="12" y="18" width="78" height="48" fill="#567447"/><rect x="18" y="24" width="66" height="36" fill="#3e6844"/>
+  <g fill="#779247"><rect x="21" y="23" width="5" height="29"/><rect x="34" y="18" width="6" height="34"/><rect x="50" y="25" width="5" height="27"/><rect x="64" y="20" width="6" height="32"/><rect x="77" y="27" width="4" height="25"/></g>
+  <g stroke="#b3b75e" stroke-width="2"><path d="M20 31h7m-7 12h7m7-17h8m-8 12h8m8 0h7m-7 10h7m7-22h8m-8 13h8m5-6h6m-6 12h6"/></g>
+  <g fill="#91a766"><rect x="20" y="17" width="8" height="5"/><rect x="33" y="14" width="9" height="5"/><rect x="48" y="20" width="8" height="5"/><rect x="62" y="15" width="10" height="5"/><rect x="76" y="22" width="8" height="5"/></g>
+  <!-- shrine clearing and torii -->
+  <rect x="112" y="27" width="100" height="48" fill="#a5ad72"/><rect x="122" y="35" width="80" height="34" fill="#c5b475"/><rect x="139" y="38" width="49" height="31" fill="#e2ce91"/>
+  <rect x="143" y="43" width="41" height="6" fill="#a52e2a"/><rect x="148" y="49" width="5" height="20" fill="#b7352d"/><rect x="174" y="49" width="5" height="20" fill="#b7352d"/><rect x="145" y="51" width="37" height="4" fill="#7e2823"/><rect x="146" y="58" width="35" height="3" fill="#d69b45"/>
+  <rect x="130" y="23" width="66" height="5" fill="#71352d"/><rect x="136" y="18" width="54" height="6" fill="#b7352d"/><rect x="143" y="14" width="39" height="5" fill="#d04a3b"/>
+  <rect x="158" y="62" width="10" height="7" fill="#643c2e"/><rect x="151" y="32" width="4" height="4" fill="#eed995"/><rect x="178" y="33" width="5" height="4" fill="#eed995"/>
+  <!-- cherry trees -->
+  <g fill="#9e3b48"><rect x="105" y="17" width="12" height="9"/><rect x="111" y="12" width="10" height="8"/><rect x="101" y="22" width="8" height="7"/><rect x="202" y="20" width="11" height="9"/><rect x="207" y="14" width="10" height="8"/><rect x="198" y="25" width="8" height="7"/></g>
+  <g fill="#efb2a0"><rect x="108" y="14" width="4" height="4"/><rect x="116" y="18" width="4" height="4"/><rect x="204" y="17" width="4" height="4"/><rect x="212" y="22" width="4" height="4"/></g>
+  <!-- upper right sulfur volcanic cave -->
+  <rect x="232" y="10" width="77" height="49" fill="#665246"/><rect x="239" y="15" width="64" height="39" fill="#53413b"/><path d="M244 45l9-18 9 7 11-19 9 17 9-8 13 21v9h-60z" fill="#703d37"/><rect x="261" y="39" width="23" height="15" fill="#211f23"/><rect x="266" y="42" width="13" height="12" fill="#321f22"/>
+  <g fill="#e6b844"><rect x="241" y="49" width="8" height="5"/><rect x="250" y="53" width="7" height="4"/><rect x="291" y="47" width="9" height="6"/><rect x="285" y="53" width="7" height="4"/><rect x="271" y="11" width="5" height="4"/><rect x="280" y="7" width="6" height="4"/></g>
+  <!-- right river -->
+  <path d="M277 68h22v10h-10v9h13v12h-14v9h18v11h-26v-9h-13v-11h13v-9h-10V79h7z" fill="#355c69"/><path d="M282 68h11v11h-9v12h13v8h-14v12h19v6h-22v-10h-12v-7h13V88h-10v-7h11z" fill="#4a9cad"/>
+  <g fill="#b1e0d1"><rect x="283" y="74" width="5" height="3"/><rect x="283" y="96" width="7" height="3"/><rect x="278" y="108" width="8" height="3"/><rect x="293" y="114" width="7" height="3"/></g>
+  <rect x="267" y="80" width="6" height="4" fill="#d5bf84"/><rect x="265" y="84" width="9" height="3" fill="#8c6c4b"/><rect x="260" y="92" width="5" height="4" fill="#d5bf84"/>
+  <!-- rocks, grass and trail markers -->
+  <g fill="#5d754d"><rect x="98" y="88" width="8" height="5"/><rect x="218" y="66" width="9" height="5"/><rect x="226" y="133" width="8" height="6"/><rect x="80" y="137" width="9" height="5"/><rect x="22" y="119" width="8" height="5"/></g>
+  <g fill="#c7b27d"><rect x="119" y="103" width="4" height="4"/><rect x="131" y="110" width="4" height="4"/><rect x="148" y="116" width="4" height="4"/><rect x="171" y="119" width="4" height="4"/><rect x="194" y="109" width="4" height="4"/></g>
+  <rect x="9" y="9" width="302" height="162" fill="none" stroke="#5a4937" stroke-width="3"/>
+</svg>

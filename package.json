@@ -1,0 +1,9 @@
+{
+  "name": "chemquest",
+  "version": "1.2.0",
+  "description": "ChemQuest Interactive Chemistry RPG (Vanilla HTML5 + CSS3 + ES6 Modules)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/chem.test.js"
+  }
+}

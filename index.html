@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemQuest — Interactive Chemistry RPG</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand">
+        <span class="brand-icon">⚗️</span>
+        <span id="app-title" class="brand-title">ChemQuest</span>
+      </div>
+      <select id="level-select" class="level-select hidden" aria-label="Level Select"></select>
+    </div>
+
+    <div class="header-right">
+      <div class="rpg-status">
+        <span id="rank-badge" class="rank-badge">Trainee</span>
+        <div class="xp-bar" aria-label="Experience Progress">
+          <div id="xp-fill" class="xp-fill" style="width: 0%"></div>
+        </div>
+        <span id="xp-text" class="xp-text">0 XP</span>
+      </div>
+
+      <button type="button" id="btn-mute" class="btn btn-secondary btn-sm mute-btn" aria-pressed="false">
+        🔊 音效開
+      </button>
+
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="bilingual">中日雙語</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+        <button type="button" class="lang-btn" data-lang="ja-JP">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="rpg-root" class="rpg-root">
+    <section id="rpg-view" class="rpg-view"></section>
+  </main>
+
+  <main id="alchemy-lab" class="lab-grid hidden">
+    <!-- Left Column: Mission & Steps 1-2 -->
+    <section class="panel panel-left">
+      <h2 id="col-mission-title" class="panel-title">Mission</h2>
+      <div id="eju-domain-tag" class="eju-tag"></div>
+      <h3 id="level-title" class="level-title"></h3>
+      <p id="mission-desc" class="mission-desc"></p>
+
+      <button type="button" id="btn-hint" class="btn btn-secondary btn-sm">Hint</button>
+      <div id="hint-box" class="hint-box hidden"></div>
+
+      <div id="step-1-card" class="sub-card step-card">
+        <div class="step-header">
+          <h4 id="prediction-title" class="sub-title">Step 1: Prediction</h4>
+          <span class="step-badge hidden">下一步</span>
+        </div>
+        <p id="prediction-question" class="pred-question"></p>
+        <div id="prediction-options" class="pred-options"></div>
+      </div>
+
+      <div id="step-2-card" class="sub-card step-card">
+        <div class="step-header">
+          <h4 id="reactant-controls-title" class="sub-title">Step 2: Reactants</h4>
+          <span class="step-badge hidden">下一步</span>
+        </div>
+        <div id="reactant-controls" class="reactant-controls"></div>
+        <div class="action-row">
+          <button type="button" id="btn-start" class="btn btn-primary">Start Reaction</button>
+          <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: Step 3 Reaction Chamber -->
+    <section id="step-3-card" class="panel panel-center step-card">
+      <div class="center-header">
+        <div class="step-header">
+          <h2 id="col-canvas-title" class="panel-title">Step 3: Observe</h2>
+          <span class="step-badge hidden">下一步</span>
+        </div>
+        <span id="lab-state-badge" class="state-badge" data-state="IDLE">IDLE</span>
+      </div>
+
+      <div id="equation-banner" class="equation-banner"></div>
+      <div id="particle-scale-banner" class="particle-scale-banner"></div>
+
+      <div id="rpg-cauldron-stage" class="rpg-cauldron-stage">
+        <div class="cauldron-visual">
+          <img id="cauldron-pour-img" class="cauldron-pour-img hidden" src="assets/svg/potion_pour.svg" alt="倒入材料" />
+          <img class="cauldron-svg" src="assets/svg/cauldron_effects.svg" alt="神社鑄鐵煉丹藥鍋" />
+        </div>
+        <div class="cauldron-caption">
+          <span class="cauldron-badge">🔮 藥鍋靈力微觀鏡</span>
+          <span class="cauldron-sub">觀察藥鍋內的分子碰撞與靈力反應</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="reaction-canvas"></canvas>
+      </div>
+
+      <div id="phase-banner" class="phase-banner">IDLE</div>
+
+      <div class="playback-bar">
+        <button type="button" id="btn-play" class="btn btn-secondary btn-sm">Play</button>
+        <button type="button" id="btn-pause" class="btn btn-secondary btn-sm">Pause</button>
+        <button type="button" id="btn-step" class="btn btn-accent btn-sm">Step Forward</button>
+        <button type="button" id="btn-replay" class="btn btn-secondary btn-sm">Replay</button>
+        <label class="speed-control">
+          <span id="speed-label">Speed</span>
+          <select id="speed-select">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="particle-legend" class="particle-legend"></div>
+    </section>
+
+    <!-- Right Column: Data Table & Step 4 Reasoning Check -->
+    <section class="panel panel-right">
+      <h2 id="col-analysis-title" class="panel-title">Analysis &amp; Reasoning</h2>
+      <p class="rpg-discovery-hint">藥鍋裡的每次成功現象，都會記入《調藥手札》的發現圖鑑。</p>
+
+      <div class="sub-card">
+        <h4 id="table-title" class="sub-title">Species Table</h4>
+        <table class="species-table">
+          <thead>
+            <tr>
+              <th id="th-species">Species</th>
+              <th id="th-before">Before</th>
+              <th id="th-after">After</th>
+              <th id="th-particles">Particles</th>
+            </tr>
+          </thead>
+          <tbody id="species-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="step-4-card" class="sub-card step-card">
+        <div class="step-header">
+          <h4 id="calc-title" class="sub-title">Step 4: Calculation Check</h4>
+          <span class="step-badge hidden">下一步</span>
+        </div>
+        <p id="calc-prompt" class="calc-prompt"></p>
+        <div id="seal-container-options" class="seal-container-options hidden"></div>
+        <div id="calc-input-row" class="calc-input-row">
+          <input
+            type="number"
+            id="answer-input"
+            step="any"
+            placeholder="0.0"
+            class="answer-input"
+          />
+          <span id="calc-unit" class="calc-unit">mol</span>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btn-submit-answer" class="btn btn-primary">Submit</button>
+          <button type="button" id="btn-next-level" class="btn btn-success hidden">Next Level</button>
+        </div>
+        <div id="feedback-box" class="feedback-box hidden" role="status"></div>
+        <div id="solution-box" class="solution-box hidden">
+          <div id="solution-title" class="solution-title"></div>
+          <pre id="solution-steps" class="solution-steps"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="rpg-inventory-hotbar" class="rpg-inventory-hotbar hidden" aria-label="背包材料快捷列">
+      <h3 class="panel-title">🎒 背包靈材快捷列</h3>
+      <div id="rpg-hotbar-slots" class="hotbar-slots"></div>
+      <div id="brew-actions" class="brew-actions hidden" aria-live="polite">
+        <strong>🔥 火候節奏：連續交替扇風與順時針攪拌，累積 5 拍可獲得雙倍委託金幣</strong>
+        <div class="brew-action-buttons"><button type="button" class="btn btn-secondary btn-sm" data-brew-action="fan">🍃 扇風</button><button type="button" class="btn btn-secondary btn-sm" data-brew-action="stir">🥄 順時針攪拌</button></div>
+        <span id="brew-combo-status">等待點火</span>
+      </div>
+      <small>選擇最多兩種材料；每種可投入一至四份。</small>
+    </section>
+
+    <!-- RPG Companion Bar: Miko & Kuro-maru live reactions -->
+    <section id="rpg-companion-bar" class="rpg-companion-bar" aria-live="polite">
+      <div class="companion-sprite-box">
+        <img id="companion-miko-img" class="companion-miko" src="assets/characters/miko_normal.png" alt="見習巫女小春" />
+      </div>
+      <div class="companion-dialogue">
+        <div class="companion-speaker-row">
+          <span id="companion-speaker" class="companion-speaker">見習巫女 小春 ＆ 黑貓墨丸</span>
+          <span class="companion-role-tag">⛩ 神社調藥工坊</span>
+        </div>
+        <p id="companion-text" class="companion-text">請先確認手札與委託目標，再小心加入靈材調藥喔！</p>
+      </div>
+      <div class="companion-sprite-box">
+        <img id="companion-cat-img" class="companion-cat" src="assets/characters/cat_normal.png" alt="黑貓墨丸" />
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

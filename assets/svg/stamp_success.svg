@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">合格御朱印章</title>
+  <style>
+    :root { --stamp-color: #d62828; }
+    .ink { fill: var(--stamp-color, #d62828); }
+    .seal { animation: press .22s steps(2,end) 1; transform-origin: 48px 48px; }
+    @keyframes press { from { transform: scale(1.22); opacity: .45; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  <g class="seal ink"><rect x="9" y="9" width="78" height="78"/><rect x="15" y="15" width="66" height="66" fill="none" stroke="#f3c3a0" stroke-width="3"/>
+    <!-- 合: roof, 人 and 口 rendered as square pixel strokes -->
+    <rect x="40" y="23" width="16" height="5"/><rect x="34" y="29" width="28" height="5"/><rect x="46" y="34" width="5" height="7"/>
+    <rect x="45" y="40" width="6" height="5"/><rect x="39" y="46" width="6" height="6"/><rect x="51" y="46" width="6" height="6"/><rect x="33" y="52" width="6" height="6"/><rect x="57" y="52" width="6" height="6"/>
+    <rect x="32" y="61" width="34" height="5"/><rect x="35" y="66" width="5" height="11"/><rect x="58" y="66" width="5" height="11"/><rect x="40" y="72" width="18" height="5"/>
+  </g>
+</svg>
